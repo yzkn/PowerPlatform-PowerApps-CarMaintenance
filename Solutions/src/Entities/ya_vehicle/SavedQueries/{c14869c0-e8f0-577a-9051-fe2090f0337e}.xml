@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{c14869c0-e8f0-577a-9051-fe2090f0337e}</savedqueryid>
+    <layoutxml><grid name="resultset" jump="ya_name" select="1" icon="1" preview="1"><row name="result" id="ya_vehicleid">
+      <cell name="ya_name" width="150" /><cell name="ya_model" width="150" /><cell name="ya_nextserviceon" width="140" /><cell name="ya_remainingdistance" width="180" /><cell name="ya_nextserviceodometer" width="190" /><cell name="ya_odometer" width="120" /><cell name="ya_inspectionexpireson" width="130" />
+    </row></grid></layoutxml>
+    <querytype>0</querytype>
+    <fetchxml><fetch version="1.0" mapping="logical"><entity name="ya_vehicle">
+      <attribute name="ya_vehicleid" /><attribute name="ya_name" /><attribute name="ya_model" /><attribute name="ya_nextserviceon" /><attribute name="ya_remainingdistance" /><attribute name="ya_nextserviceodometer" /><attribute name="ya_odometer" /><attribute name="ya_inspectionexpireson" />
+      <filter type="and"><condition attribute="statecode" operator="eq" value="0" /></filter>
+      <order attribute="ya_name" descending="false" />
+    </entity></fetch></fetchxml>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <LocalizedNames><LocalizedName description="アクティブな車両" languagecode="1041" /></LocalizedNames>
+  </savedquery>
+</savedqueries>

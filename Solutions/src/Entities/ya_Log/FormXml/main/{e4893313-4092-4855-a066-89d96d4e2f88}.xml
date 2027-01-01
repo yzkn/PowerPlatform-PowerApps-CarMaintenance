@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e4893313-4092-4855-a066-89d96d4e2f88}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{26a6d90f-20bb-4ac4-a32c-46155ed5fc7a}" IsUserDefined="1">
+          <labels>
+            <label description="全般" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{fa2bc50e-ba93-4e76-a6b3-ccf7e7c3f232}">
+                  <labels>
+                    <label description="全般" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{127afdcf-ae33-4dd9-9bed-13a63af6cd46}">
+                        <labels>
+                          <label description="ID" languagecode="1041" />
+                        </labels>
+                        <control id="ya_id" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ya_id" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{17eff7e5-a484-4dda-80b7-42826de712f1}" visible="false">
+                        <labels>
+                          <label description="所有者" languagecode="1041" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ed9ac7be-87a0-53c5-a235-68a161f69354}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="車両" languagecode="1041" /></labels>
+                        <control id="ya_vehicle" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_vehicle" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d023b7ae-b61b-4aba-a1e7-033584e950bc}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="ReportedOn" languagecode="1041" />
+                        </labels>
+                        <control id="ya_reportedon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_reportedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{64978e32-0641-5eb8-9f8c-0483f6402160}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="走行距離 (km)" languagecode="1041" /></labels>
+                        <control id="ya_odometer" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ya_odometer" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4ce1a97c-332b-4272-9b07-a886807dfc84}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Services" languagecode="1041" />
+                        </labels>
+                        <control id="ya_services" classid="{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}" datafieldname="ya_services" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b165a7ab-e873-4f38-9099-a58cba658da9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Mechanic" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mechanic" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_mechanic" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{20e855e7-2cf4-40c8-b0c7-068a42140584}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Cost" languagecode="1041" />
+                        </labels>
+                        <control id="ya_cost" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ya_cost" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{89e8e115-e857-495a-85f7-396b2f99ddba}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Cost (基本)" languagecode="1041" />
+                        </labels>
+                        <control id="ya_cost_base" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ya_cost_base" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f9b42ff9-68bc-405b-b03a-6bd68a42fd54}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Accident" languagecode="1041" />
+                        </labels>
+                        <control id="ya_accident" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_accident" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{36c1596f-0506-52ee-9f62-fe852d971b92}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="次回の整備予定日" languagecode="1041" /></labels>
+                        <control id="ya_nextserviceon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_nextserviceon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f94b540f-4dec-5fc9-87a0-31c22a709478}" locklevel="0" colspan="1" rowspan="1">
+                        <labels><label description="次回の整備の走行距離 (km)" languagecode="1041" /></labels>
+                        <control id="ya_nextserviceodometer" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ya_nextserviceodometer" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ba3d092a-3d8d-4de3-8dd7-4b2b8b8d2a01}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Notes" languagecode="1041" />
+                        </labels>
+                        <control id="ya_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ya_notes" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{b5d11d23-4009-446d-a3d6-2e11bdbd71a8}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{eede3181-e8f1-4f0b-a68a-13504347f9ee}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{2c28730a-1592-4aa3-a7b2-fdad77fbd3ef}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{98543044-01a9-42c4-93dd-243bd5cef49f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{a888d3e0-10d5-41bb-aadf-1685d7888437}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{f07bca54-486b-46bf-a57a-a2f617b175b1}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{7a2e03c5-4451-4f07-b633-f0ff7436345e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{a65162fb-b2f7-485f-9684-ac77ecd39572}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <formLibraries>
+        <Library name="ya_asake_form.js" libraryUniqueId="{187e3f14-85f7-5921-acdd-aab4e35b0d70}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="AsakeForm.onLoadLog" libraryName="ya_asake_form.js" handlerUniqueId="{05278575-48ce-580d-a49f-9b13538117a4}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="情報" languagecode="1041" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="このエンティティ用のフォームです。" languagecode="1041" />
+    </Descriptions>
+  </systemform>
+</forms>

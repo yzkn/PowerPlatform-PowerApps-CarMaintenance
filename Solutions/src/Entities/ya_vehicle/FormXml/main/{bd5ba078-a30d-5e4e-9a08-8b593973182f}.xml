@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{bd5ba078-a30d-5e4e-9a08-8b593973182f}</formid>
+    <IntroducedVersion>1.1.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs><tab verticallayout="true" id="{b7988dd0-f5f3-5155-83d7-4388cd9bed53}" IsUserDefined="1"><labels><label description="全般" languagecode="1041" /></labels>
+        <columns><column width="100%"><sections><section showlabel="true" showbar="false" IsUserDefined="0" id="{d1c427df-bbc7-52c2-8754-5dae3d65a330}" name="General"><labels><label description="車両" languagecode="1041" /></labels>
+        <rows>
+<row><cell id="{58836ed7-72a4-5324-a6d5-59872fead9b2}"><labels><label description="番号" languagecode="1041" /></labels><control id="ya_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_name" /></cell></row>
+<row><cell id="{56f706a1-193a-53af-86dc-894fa6090e8b}"><labels><label description="車種" languagecode="1041" /></labels><control id="ya_model" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_model" /></cell></row>
+<row><cell id="{726bdd80-4d44-58cc-9a77-b237ba5989ce}"><labels><label description="車検の期限" languagecode="1041" /></labels><control id="ya_inspectionexpireson" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_inspectionexpireson" /></cell></row>
+<row><cell id="{af241059-ffd4-527f-a768-523cc0e4d7b8}"><labels><label description="走行距離 (km)" languagecode="1041" /></labels><control id="ya_odometer" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ya_odometer" /></cell></row>
+<row><cell id="{5e356c6b-e8ff-502d-afbf-b11a1cd60e8e}"><labels><label description="次回の整備予定日" languagecode="1041" /></labels><control id="ya_nextserviceon" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_nextserviceon" disabled="true" /></cell></row>
+<row><cell id="{fc77700f-7fe1-5222-9324-161fb44f371b}"><labels><label description="次回の整備の走行距離 (km)" languagecode="1041" /></labels><control id="ya_nextserviceodometer" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ya_nextserviceodometer" disabled="true" /></cell></row>
+<row><cell id="{0d83ea22-dc5f-5218-af2b-0c585b380082}"><labels><label description="次回の整備までの距離 (km)" languagecode="1041" /></labels><control id="ya_remainingdistance" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ya_remainingdistance" disabled="true" /></cell></row>
+</rows></section>
+                <section name="logs" id="{608046ed-53a1-56aa-8ce8-1983e974975e}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" columns="1" labelwidth="115">
+                  <labels><label description="整備の記録" languagecode="1041" /></labels>
+                  <rows>
+                    <row>
+                      <cell id="{43811547-ebdb-5a13-bdb5-218d8bd103e1}" locklevel="0" colspan="1" rowspan="8" showlabel="false">
+                        <labels><label description="整備の記録" languagecode="1041" /></labels>
+                        <control id="Subgrid_logs" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <ViewId>{1295ca22-8211-44d5-90e7-86c65cf45eef}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ya_log_ya_vehicle_ya_vehicle</RelationshipName>
+                            <TargetEntityType>ya_log</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="accidents" id="{f267f5c9-f350-5e4e-90f4-11ab34363724}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" columns="1" labelwidth="115">
+                  <labels><label description="事故の記録" languagecode="1041" /></labels>
+                  <rows>
+                    <row>
+                      <cell id="{a7420efb-065f-5888-88a0-1640f0e871b9}" locklevel="0" colspan="1" rowspan="5" showlabel="false">
+                        <labels><label description="事故の記録" languagecode="1041" /></labels>
+                        <control id="Subgrid_accidents" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}" indicationOfSubgrid="true">
+                          <parameters>
+                            <ViewId>{3fdb33c9-bad6-4c71-aac0-b3490dcd25f5}</ViewId>
+                            <IsUserView>false</IsUserView>
+                            <RelationshipName>ya_accident_ya_vehicle_ya_vehicle</RelationshipName>
+                            <TargetEntityType>ya_accident</TargetEntityType>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableJumpBar>false</EnableJumpBar>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RecordsPerPage>10</RecordsPerPage>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+</sections></column></columns></tab></tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <formLibraries>
+        <Library name="ya_asake_form.js" libraryUniqueId="{e5daff80-8c15-5fe5-b3f6-dc9d1b59a2a9}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="AsakeForm.onLoadVehicle" libraryName="ya_asake_form.js" handlerUniqueId="{f19a6a5d-c813-5906-bb08-ed5ed4076a9b}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames><LocalizedName description="情報" languagecode="1041" /></LocalizedNames>
+  </systemform>
+</forms>

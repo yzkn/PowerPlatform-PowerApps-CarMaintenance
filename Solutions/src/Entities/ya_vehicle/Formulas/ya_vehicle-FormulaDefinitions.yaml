@@ -1,0 +1,2 @@
+ya_remainingdistance: |-
+    =If(!IsBlank(ya_nextserviceodometer) && !IsBlank(ya_odometer), ya_nextserviceodometer - ya_odometer)
