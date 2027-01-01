@@ -1,0 +1,123 @@
+// 自動車整備記録簿のフォーム: 整備の記録から、車両の走行距離と次回の整備の予定を更新する。
+var AsakeForm = window.AsakeForm || {};
+window.AsakeForm = AsakeForm;
+
+(function () {
+  "use strict";
+  const PLAN_DATE = "ya_nextserviceon";
+  const PLAN_ODOMETER = "ya_nextserviceodometer";
+  const ODOMETER = "ya_odometer";
+
+  const warn = (error) => console.warn("AsakeForm:", error && error.message ? error.message : error);
+  const value = (form, name) => {
+    const attribute = form.getAttribute(name);
+    return attribute ? attribute.getValue() : null;
+  };
+  const vehicleId = (form) => {
+    const lookup = value(form, "ya_vehicle");
+    return lookup && lookup.length ? lookup[0].id.replace(/[{}]/g, "").toLowerCase() : null;
+  };
+  const orNull = (next) => (next === undefined ? null : next);
+
+  async function firstLog(id, select, filter, order) {
+    const query = `?$select=${select}&$filter=${encodeURIComponent(`_ya_vehicle_value eq ${id} and statecode eq 0 and ${filter}`)}&$orderby=${order}&$top=1`;
+    return (await Xrm.WebApi.retrieveMultipleRecords("ya_log", query)).entities[0];
+  }
+
+  // 次回の予定は、予定が入っている記録のうち最も新しいものを使う。走行距離は、記録のほうが大きいときだけ更新する。
+  // 車両の行を変えたら true を返す
+  async function updateVehicle(id) {
+    const [vehicle, plan, reading] = await Promise.all([
+      Xrm.WebApi.retrieveRecord("ya_vehicle", id, `?$select=${PLAN_DATE},${PLAN_ODOMETER},${ODOMETER}`),
+      firstLog(id, `${PLAN_DATE},${PLAN_ODOMETER}`, `(${PLAN_DATE} ne null or ${PLAN_ODOMETER} ne null)`, "ya_reportedon desc,createdon desc"),
+      firstLog(id, ODOMETER, `${ODOMETER} ne null`, `${ODOMETER} desc`)
+    ]);
+    const changes = {};
+    [PLAN_DATE, PLAN_ODOMETER].forEach((name) => {
+      const next = plan ? orNull(plan[name]) : null;
+      if (next !== orNull(vehicle[name])) {
+        changes[name] = next;
+      }
+    });
+    const current = orNull(vehicle[ODOMETER]);
+    if (reading && (current === null || reading[ODOMETER] > current)) {
+      changes[ODOMETER] = reading[ODOMETER];
+    }
+    if (!Object.keys(changes).length) {
+      return false;
+    }
+    await Xrm.WebApi.updateRecord("ya_vehicle", id, changes);
+    return true;
+  }
+
+  // ---- Log
+  function checkPlan(form) {
+    const check = (name, invalid, message) => {
+      const control = form.getControl(name);
+      if (control) {
+        control.clearNotification("ya_plan");
+        if (invalid) {
+          control.setNotification(message, "ya_plan");
+        }
+      }
+    };
+    const reported = value(form, "ya_reportedon");
+    const next = value(form, PLAN_DATE);
+    const day = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+    check(PLAN_DATE, reported && next && day(next) <= day(reported), "整備した日より後の日付を入力してください。");
+    const odometer = value(form, ODOMETER);
+    const nextOdometer = value(form, PLAN_ODOMETER);
+    check(PLAN_ODOMETER, odometer !== null && nextOdometer !== null && nextOdometer <= odometer, "整備したときの走行距離より大きい値を入力してください。");
+  }
+
+  AsakeForm.onLoadLog = function (context) {
+    const form = context.getFormContext();
+    ["ya_reportedon", PLAN_DATE, ODOMETER, PLAN_ODOMETER].forEach((name) => {
+      const attribute = form.getAttribute(name);
+      if (attribute) {
+        attribute.addOnChange(() => checkPlan(form));
+      }
+    });
+    let saved = vehicleId(form);
+    form.data.entity.addOnPostSave((postSave) => {
+      const args = postSave && postSave.getEventArgs && postSave.getEventArgs();
+      if (args && args.getIsSaveSuccess && !args.getIsSaveSuccess()) {
+        return;
+      }
+      const current = vehicleId(form);
+      const targets = new Set([saved, current].filter(Boolean)); // 車両を選び直したときは、前の車両も計算し直す
+      saved = current;
+      targets.forEach((id) => updateVehicle(id).catch((error) => {
+        warn(error);
+        form.ui.setFormNotification("車両の次回の整備の予定を更新できませんでした。車両を開くと、もう一度更新します。", "WARNING", "ya_vehicle");
+      }));
+    });
+  };
+
+  // ---- Vehicle
+  AsakeForm.onLoadVehicle = function (context) {
+    const form = context.getFormContext();
+    let running = false;
+    const refresh = async () => {
+      const id = form.data.entity.getId();
+      if (!id || running) {
+        return;
+      }
+      running = true;
+      try {
+        if ((await updateVehicle(id.replace(/[{}]/g, ""))) && !form.data.entity.getIsDirty()) {
+          await form.data.refresh(false);
+        }
+      } catch (error) {
+        warn(error); // 読み取りの権限だけの利用者は更新できない。表示はそのまま続ける
+      } finally {
+        running = false;
+      }
+    };
+    const grid = form.getControl("Subgrid_logs");
+    if (grid && grid.addOnLoad) {
+      grid.addOnLoad(refresh); // 一覧で記録を追加、削除したとき
+    }
+    refresh();
+  };
+})();

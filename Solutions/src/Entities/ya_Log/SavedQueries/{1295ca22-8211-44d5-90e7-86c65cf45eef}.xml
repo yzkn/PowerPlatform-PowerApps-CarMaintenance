@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{1295ca22-8211-44d5-90e7-86c65cf45eef}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_id" select="1" icon="1" preview="1">
+        <row name="result" id="ya_logid">
+          <cell name="ya_id" width="170" />
+          <cell name="ya_vehicle" width="140" />
+          <cell name="ya_reportedon" width="100" />
+          <cell name="ya_odometer" width="110" />
+          <cell name="ya_nextserviceon" width="130" />
+          <cell name="ya_nextserviceodometer" width="160" />
+          <cell name="ya_services" width="100" />
+          <cell name="ya_mechanic" width="100" />
+          <cell name="ya_cost" width="100" />
+          <cell name="ya_cost_base" width="100" />
+          <cell name="ya_accident" width="100" />
+          <cell name="ya_notes" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_log">
+          <attribute name="ya_logid" />
+          <attribute name="ya_id" />
+          <order attribute="ya_id" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="ya_reportedon" />
+          <attribute name="ya_services" />
+          <attribute name="ya_mechanic" />
+          <attribute name="ya_cost" />
+          <attribute name="ya_cost_base" />
+          <attribute name="ya_accident" />
+          <attribute name="ya_notes" />
+          <attribute name="ya_vehicle" />
+          <attribute name="ya_odometer" />
+          <attribute name="ya_nextserviceon" />
+          <attribute name="ya_nextserviceodometer" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="アクティブなLogs" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>
